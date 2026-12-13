@@ -106,7 +106,7 @@
       "permanent": false
     },
     {
-      "source": "/aulas/:path*",
+      "source": "/aulas/:path(.*)",
       "destination": "/",
       "permanent": false
     },
