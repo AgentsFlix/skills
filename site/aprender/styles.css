@@ -23,6 +23,7 @@ h2 { font-size: var(--af-text-lg); margin: 0; }
 .collection-heading span { font-size: var(--af-text-sm); color: var(--af-muted); }
 .journeys { display: grid; gap: var(--af-space-6); }
 .journey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--af-space-10); align-items: center; background: var(--af-panel); padding: var(--af-space-10); border: 1px solid var(--af-line); border-radius: var(--af-radius-hero); }
+.journey[hidden] { display: none; }
 .journey-art { display: block; }
 .journey-art img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 h3 { font-size: var(--af-title); margin-bottom: var(--af-space-5); }

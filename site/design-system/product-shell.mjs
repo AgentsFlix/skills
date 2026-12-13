@@ -21,7 +21,7 @@ error.innerHTML = '<h1 tabindex="-1">Não foi possível abrir esta tela</h1><p>A
 viewport.append(loader, error, screen); header.after(viewport); parked.append(homeView);
 $('app-loading').hidden = true; $('app-loading').querySelector('video').pause(); document.body.removeAttribute('aria-busy');
 
-const sectionPaths = { inicio: '/', assistir: '/assistir/', ler: '/#ler', aprofundamento: '/aprofundamento-humano/' };
+const sectionPaths = { inicio: '/', assistir: '/aprender/', ler: '/#ler', aprofundamento: '/aprofundamento-humano/' };
 function parseURL(url) {
   if (url.origin !== location.origin) return null;
   if (url.pathname === '/') return { audience: 'humano', section: url.hash === '#ler' ? 'ler' : 'inicio', url: url.pathname + url.search + url.hash };
@@ -176,14 +176,6 @@ async function routeStage(target, signal) {
           options.visible = new Promise(resolve => { stage.reveal = resolve; });
           window.AgentFlixWatchAccess = window.AgentFlixMountWatchAccess(options);
           const player = window.AgentFlixMountPlayer(options); await player.ready; activeSearch = player.search;
-        }
-        if (kind === 'watch' || kind === 'learn') {
-          const group = document.createElement('nav'); group.className = 'af-shell-nav af-shell-subnav af-type-context'; group.setAttribute('aria-label', 'Conteúdo de Assistir');
-          for (const [label, learn] of [['Séries', false], ['Aprender', true]]) {
-            const link = document.createElement('a'); link.textContent = label;
-            link.href = learn ? '/aprender/' : '/assistir/'; if (kind === (learn ? 'learn' : 'watch')) link.setAttribute('aria-current', 'page'); group.append(link);
-          }
-          body.prepend(group);
         }
         stage.images = bodyImages(root);
         const focus = root.querySelector('h1'); if (focus) { focus.tabIndex = -1; stage.focus = focus; }
