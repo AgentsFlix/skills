@@ -91,6 +91,36 @@
   ],
   "redirects": [
     {
+      "source": "/assistir/series.json",
+      "destination": "/assistir/series-oculto.json",
+      "permanent": false
+    },
+    {
+      "source": "/assistir",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/assistir/:path((?!series-oculto\\.json).*)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/aulas/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/laboratorio-git",
+      "destination": "/aprender/",
+      "permanent": false
+    },
+    {
+      "source": "/laboratorio-git/:path((?!assets/).*)",
+      "destination": "/aprender/",
+      "permanent": false
+    },
+    {
       "source": "/assistir/hermes-em-operacao/aula-2",
       "destination": "/aulas/hermes-em-operacao/t1/e2/",
       "permanent": true

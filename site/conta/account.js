@@ -59,9 +59,9 @@ function renderAccesses(grants, products) {
     link.href = product.kind === "pass"
       ? "/"
       : product.id === "assistir"
-        ? "/assistir/"
+        ? "/"
         : `/acesso/?produto=${encodeURIComponent(product.id)}`;
-    link.textContent = product.kind === "pass" ? "Ver catálogo" : product.id === "assistir" ? "Abrir Assistir" : "Abrir conteúdo";
+    link.textContent = product.kind === "pass" ? "Ver catálogo" : product.id === "assistir" ? "Ver o AgentFlix" : "Abrir conteúdo";
     copy.append(title, meta);
     card.append(copy, link);
     list.append(card);
